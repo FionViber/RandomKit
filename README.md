@@ -1,6 +1,6 @@
 # RandomKit
 
-[Open RandomKit](https://fionviber.github.io/RandomKit/)
+[Open RandomKit](https://randomkit-jgm.pages.dev/)
 
 Pick names, spin a prize wheel, balance teams, shuffle lists, generate numbers, roll dice and flip coins.
 
