@@ -2554,7 +2554,7 @@ globalThis.RandomLocales={"en":{"appName":"Random Studio","tagline":"Random sele
     if (!ui.pending || ui.importLoading) return;
     const pending = ui.pending;
     if (pending.type === 'workspace') {
-      ask('importSessionConfirm', () => { replaceWorkspace(pending.value); closeModal(); persist(); render(); toast('workspaceRestored'); });
+      ask('importSessionConfirm', () => { replaceWorkspace({ ...pending.value, remember: state.remember }); closeModal(); persist(); render(); toast('workspaceRestored'); });
     } else {
       const apply = () => { try { W.mergeEntries(state, pending.value, ui.importBehavior === 'append'); ui.wheel = null; ui.search = ''; ui.page = 0; closeModal(); persist(); render(); toast('imported', false, false, { n: n(pending.value.length) }); } catch (error) { modalError(errorText(error)); } };
       if (ui.importBehavior === 'replace' && state.participants.length) ask('replaceListConfirm', apply); else apply();
